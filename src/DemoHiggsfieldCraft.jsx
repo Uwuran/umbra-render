@@ -260,10 +260,11 @@ const EndCard = () => {
   const { fps } = useVideoConfig();
   const slam = spring({ frame: frame - 1, fps, config: { damping: 16, stiffness: 320, mass: 0.9 } });
   const subOp = lin(frame, 12, 20, 0, 1, Easing.linear);
+  const drift = lin(frame, 0, 66, 1.0, 1.035, Easing.linear); // slow push: the card never sits frozen
   return (
     <AbsoluteFill style={{ backgroundColor: '#000', justifyContent: 'center', alignItems: 'center' }}>
       <Glow x={50} y={46} r={560} base={0.07} amp={0.05} speed={0.8} />
-      <div style={{ textAlign: 'center', transform: `scale(${0.9 + 0.1 * slam})`, padding: '0 60px' }}>
+      <div style={{ textAlign: 'center', transform: `scale(${(0.9 + 0.1 * slam) * drift})`, padding: '0 60px' }}>
         <div style={{
           fontFamily: 'Montserrat, sans-serif', fontWeight: 800, fontSize: 27,
           letterSpacing: 5, color: 'rgba(255,255,255,0.55)', marginBottom: 44, opacity: subOp,
