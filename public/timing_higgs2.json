@@ -1,0 +1,130 @@
+{
+ "totalSec": 15.055,
+ "beats": [
+  {
+   "id": "s1",
+   "start": 0.0,
+   "dur": 5.279
+  },
+  {
+   "id": "s2",
+   "start": 5.279,
+   "dur": 0.28
+  },
+  {
+   "id": "s2b",
+   "start": 5.559,
+   "dur": 0.28
+  },
+  {
+   "id": "s3",
+   "start": 5.839,
+   "dur": 0.82
+  },
+  {
+   "id": "s4",
+   "start": 6.659,
+   "dur": 6.196
+  },
+  {
+   "id": "card",
+   "start": 12.855,
+   "dur": 2.2
+  }
+ ],
+ "lines": [
+  {
+   "id": "hg2l1",
+   "who": "NARRATOR",
+   "voice": "Charon",
+   "text": "Di Nemora, bayangan selalu berbaring, mengikuti pemiliknya.",
+   "start": 0.45,
+   "dur": 3.159,
+   "model": "gemini-3.8-flash-tts",
+   "take": "hg2l1b",
+   "atempo": 1.22,
+   "phrases": [
+    {
+     "text": "Di Nemora,",
+     "start": 0.45,
+     "end": 1.23
+    },
+    {
+     "text": "bayangan selalu berbaring",
+     "start": 1.23,
+     "end": 2.37
+    },
+    {
+     "text": "mengikuti pemiliknya.",
+     "start": 2.37,
+     "end": 3.48
+    }
+   ]
+  },
+  {
+   "id": "hg2l2",
+   "who": "NARRATOR",
+   "voice": "Charon",
+   "text": "Sampai malam itu… bayangannya bangkit, dan berdiri menatapnya.",
+   "start": 4.159,
+   "dur": 3.666,
+   "model": "gemini-3.8-flash-tts",
+   "take": "hg2l2e",
+   "atempo": 1.22,
+   "phrases": [
+    {
+     "text": "Sampai malam itu…",
+     "start": 4.159,
+     "end": 5.279
+    },
+    {
+     "text": "bayangannya bangkit,",
+     "start": 5.279,
+     "end": 6.239
+    },
+    {
+     "text": "dan berdiri",
+     "start": 6.239,
+     "end": 7.059
+    },
+    {
+     "text": "menatapnya.",
+     "start": 7.059,
+     "end": 7.809
+    }
+   ]
+  }
+ ],
+ "events": {
+  "peelAt": 5.399,
+  "bangkitEnd": 6.239,
+  "berdiriEnd": 7.058999999999999,
+  "menatapEnd": 7.558999999999999,
+  "l2Start": 4.159,
+  "silenceDrop": [
+   7.975,
+   8.525
+  ],
+  "humTimes": [
+   8.705,
+   10.905
+  ],
+  "humDur": 1.15,
+  "cardAt": 12.855,
+  "twitchAt": 4.599,
+  "sputterAt": 4.839,
+  "gustPeaks": [
+   1.6,
+   4.41,
+   6.29,
+   9.51
+  ],
+  "breathPeriod": 3.6,
+  "breathPeaks": [
+   1.8,
+   5.4,
+   9.0
+  ],
+  "useH2b": true
+ }
+}
