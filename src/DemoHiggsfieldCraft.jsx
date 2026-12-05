@@ -145,10 +145,10 @@ const humPulseAt = (absSec) => {
    its pulse IS the lamp swell and the shadow tremor (same curve as the audio). */
 const DengLettering = ({ beatId }) => {
   const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
   const absSec = beatStart[beatId] + frame / FPS;
   const first = HUMS[0];
   if (absSec < first - 0.05) return null;
-  const { fps } = useVideoConfig();
   const pop = spring({
     frame: frame - Math.round((first - beatStart[beatId]) * FPS), fps,
     config: { damping: 14, stiffness: 200, mass: 0.8 },
