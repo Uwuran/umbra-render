@@ -1,0 +1,75 @@
+{
+ "totalSec": 19.4,
+ "beats": [
+  {
+   "id": "s1",
+   "start": 0.0,
+   "dur": 4.8
+  },
+  {
+   "id": "s2",
+   "start": 4.8,
+   "dur": 3.6
+  },
+  {
+   "id": "s3",
+   "start": 8.4,
+   "dur": 3.6
+  },
+  {
+   "id": "s4",
+   "start": 12.0,
+   "dur": 5.2
+  },
+  {
+   "id": "card",
+   "start": 17.2,
+   "dur": 2.2
+  }
+ ],
+ "lines": [
+  {
+   "id": "hg1",
+   "who": "NARRATOR",
+   "voice": "Charon",
+   "text": "Di Nemora, bayangan selalu berbaring, mengikuti pemiliknya.",
+   "start": 0.45,
+   "dur": 4.116,
+   "model": "gemini-3.1-flash-tts-preview",
+   "take": "hg1b",
+   "atempo": 1.22,
+   "phrases": [
+    {
+     "text": "Di Nemora,",
+     "start": 0.45,
+     "end": 1.75
+    },
+    {
+     "text": "bayangan selalu berbaring",
+     "start": 1.75,
+     "end": 3.19
+    },
+    {
+     "text": "mengikuti pemiliknya.",
+     "start": 3.19,
+     "end": 4.52
+    }
+   ]
+  }
+ ],
+ "events": {
+  "droneInAt": 4.5,
+  "peelAt": 5.9,
+  "silenceDrop": [
+   11.95,
+   12.55
+  ],
+  "humTimes": [
+   12.8,
+   14.3,
+   15.8
+  ],
+  "humDur": 1.15,
+  "cardAt": 17.2
+ }
+}

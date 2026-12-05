@@ -1,0 +1,184 @@
+{
+ "totalSec": 64.689,
+ "beats": [
+  {
+   "id": "title",
+   "start": 0.0,
+   "dur": 1.4
+  },
+  {
+   "id": "h1p1",
+   "start": 1.4,
+   "dur": 6.232
+  },
+  {
+   "id": "h1p2",
+   "start": 7.632,
+   "dur": 7.525
+  },
+  {
+   "id": "h1p3",
+   "start": 15.157,
+   "dur": 2.6
+  },
+  {
+   "id": "h2p1a",
+   "start": 17.757,
+   "dur": 1.8
+  },
+  {
+   "id": "h2p1b",
+   "start": 19.557,
+   "dur": 2.0
+  },
+  {
+   "id": "h2p2",
+   "start": 21.557,
+   "dur": 2.1
+  },
+  {
+   "id": "h2p3",
+   "start": 23.657,
+   "dur": 3.06
+  },
+  {
+   "id": "h2p4",
+   "start": 26.717,
+   "dur": 2.1
+  },
+  {
+   "id": "h2p5",
+   "start": 28.817,
+   "dur": 3.0
+  },
+  {
+   "id": "h3p1",
+   "start": 31.817,
+   "dur": 2.0
+  },
+  {
+   "id": "h3p2",
+   "start": 33.817,
+   "dur": 2.2
+  },
+  {
+   "id": "h3p3",
+   "start": 36.017,
+   "dur": 2.8
+  },
+  {
+   "id": "h3p4",
+   "start": 38.817,
+   "dur": 3.6
+  },
+  {
+   "id": "h3p5",
+   "start": 42.417,
+   "dur": 2.1
+  },
+  {
+   "id": "h4p1",
+   "start": 44.517,
+   "dur": 2.2
+  },
+  {
+   "id": "h4p2",
+   "start": 46.717,
+   "dur": 3.187
+  },
+  {
+   "id": "h4p3",
+   "start": 49.903,
+   "dur": 1.932
+  },
+  {
+   "id": "h4p4",
+   "start": 51.835,
+   "dur": 4.608
+  },
+  {
+   "id": "h4p5",
+   "start": 56.443,
+   "dur": 6.246
+  },
+  {
+   "id": "end",
+   "start": 62.689,
+   "dur": 2.0
+  }
+ ],
+ "lines": [
+  {
+   "id": "n1",
+   "who": "NARRATOR",
+   "text": "Manusia selalu percaya bahwa bayangan hanyalah sesuatu yang muncul ketika cahaya terhalang.",
+   "start": 1.75,
+   "dur": 5.382,
+   "model": "reused-raw"
+  },
+  {
+   "id": "n2",
+   "who": "NARRATOR",
+   "text": "Mereka tidak pernah berpikir bahwa sesuatu yang mengikuti mereka setiap hari mungkin memiliki pikirannya sendiri.",
+   "start": 7.982,
+   "dur": 6.675,
+   "model": "reused-raw"
+  },
+  {
+   "id": "a1",
+   "who": "ARKA",
+   "text": "Siapa yang mengirim pesan ini?",
+   "start": 24.057,
+   "dur": 2.16,
+   "model": "reused-raw"
+  },
+  {
+   "id": "a2",
+   "who": "ARKA",
+   "text": "Ini tidak mungkin...",
+   "start": 36.417,
+   "dur": 1.691,
+   "model": "reused-raw"
+  },
+  {
+   "id": "a3",
+   "who": "ARKA",
+   "text": "Siapa kamu?",
+   "start": 44.867,
+   "dur": 1.112,
+   "model": "reused-raw"
+  },
+  {
+   "id": "b1",
+   "who": "NARA",
+   "text": "Pertanyaan yang salah.",
+   "start": 47.167,
+   "dur": 2.237,
+   "model": "reused-raw"
+  },
+  {
+   "id": "a4",
+   "who": "ARKA",
+   "text": "Apa...?",
+   "start": 50.253,
+   "dur": 1.082,
+   "model": "reused-raw"
+  },
+  {
+   "id": "b2",
+   "who": "NARA",
+   "text": "Seharusnya kau bertanya...",
+   "start": 52.285,
+   "dur": 3.658,
+   "model": "reused-raw"
+  },
+  {
+   "id": "b3",
+   "who": "NARA",
+   "text": "Sudah berapa lama aku berpura-pura menjadi dirimu?",
+   "start": 57.043,
+   "dur": 5.146,
+   "model": "reused-raw"
+  }
+ ]
+}

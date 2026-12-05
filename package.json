@@ -1,0 +1,17 @@
+{
+  "name": "umbra-render",
+  "version": "1.0.0",
+  "private": true,
+  "description": "UMBRA motion-comic production (bayangan-komik/production) - render terdistribusi via GitHub Actions. Versi Remotion dipin persis 4.0.547 (versi yang dipakai proyek produksi).",
+  "scripts": {
+    "compositions": "remotion compositions src/index.js"
+  },
+  "dependencies": {
+    "@remotion/bundler": "4.0.547",
+    "@remotion/cli": "4.0.547",
+    "@remotion/renderer": "4.0.547",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "4.0.547"
+  }
+}

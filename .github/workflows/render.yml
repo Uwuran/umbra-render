@@ -1,0 +1,150 @@
+name: Render (chunked)
+
+# Render terdistribusi Remotion mengikuti pola resmi Remotion:
+# render per rentang frame (--frames) dengan codec h264-ts, lalu chunk
+# digabung menjadi satu MP4. Lihat README.md untuk penjelasan lengkap.
+#
+# Dipicu manual lewat workflow_dispatch (tab Actions -> Render (chunked)
+# -> Run workflow).
+
+on:
+  workflow_dispatch:
+    inputs:
+      composition:
+        description: 'ID komposisi yang dirender'
+        required: true
+        type: string
+        default: 'DemoFinal'
+      chunk_count:
+        description: 'Jumlah chunk (job paralel, maks 20)'
+        required: true
+        type: number
+        default: 8
+      crf:
+        description: 'CRF H.264 (18 = kualitas final produksi)'
+        required: true
+        type: number
+        default: 18
+
+# Satu render per ref pada satu waktu; run baru membatalkan run lama
+# yang belum selesai agar tidak menghabiskan antrean runner.
+concurrency:
+  group: render-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  meta:
+    name: Baca metadata komposisi
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      frames: ${{ steps.frames.outputs.frames }}
+      chunks: ${{ steps.frames.outputs.chunks }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependensi
+        run: npm ci --no-audit --no-fund || npm install --no-audit --no-fund
+
+      - name: Pastikan browser Chromium untuk Remotion
+        run: npx remotion browser ensure
+
+      - name: Hitung rentang frame
+        id: frames
+        run: |
+          RESULT=$(node scripts/get-frames.mjs "${{ inputs.composition }}" "${{ inputs.chunk_count }}")
+          echo "Metadata: $RESULT"
+          echo "frames=$(echo "$RESULT" | node -e "let d='';process.stdin.on('data',c=>d+=c).on('end',()=>console.log(JSON.parse(d).frames))")" >> "$GITHUB_OUTPUT"
+          echo "chunks=$(echo "$RESULT" | node -e "let d='';process.stdin.on('data',c=>d+=c).on('end',()=>console.log(JSON.stringify(JSON.parse(d).chunks)))")" >> "$GITHUB_OUTPUT"
+
+  render-chunk:
+    name: Render chunk ${{ matrix.chunk.index }}
+    needs: meta
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        chunk: ${{ fromJSON(needs.meta.outputs.chunks) }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependensi
+        run: npm ci --no-audit --no-fund || npm install --no-audit --no-fund
+
+      - name: Pastikan browser Chromium untuk Remotion
+        run: npx remotion browser ensure
+
+      - name: Render rentang frame ${{ matrix.chunk.start }}-${{ matrix.chunk.end }}
+        run: |
+          mkdir -p out
+          npx remotion render src/index.js "${{ inputs.composition }}" \
+            "out/chunk-${{ matrix.chunk.index }}.ts" \
+            --codec=h264-ts \
+            --crf="${{ inputs.crf }}" \
+            --frames="${{ matrix.chunk.start }}-${{ matrix.chunk.end }}"
+
+      - name: Unggah chunk sebagai artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: chunk-${{ matrix.chunk.index }}
+          path: out/chunk-${{ matrix.chunk.index }}.ts
+          if-no-files-found: error
+          retention-days: 7
+
+  combine:
+    name: Gabung chunk menjadi MP4
+    needs: [meta, render-chunk]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Unduh semua chunk
+        uses: actions/download-artifact@v4
+        with:
+          pattern: chunk-*
+          path: chunks
+          merge-multiple: true
+
+      - name: Daftar chunk yang terunduh
+        run: ls -la chunks
+
+      - name: Pasang ffmpeg
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+
+      - name: Gabungkan (ffmpeg concat, video copy, audio AAC)
+        run: |
+          chmod +x scripts/combine.sh
+          ./scripts/combine.sh chunks "out/${{ inputs.composition }}.mp4"
+
+      - name: Info file final
+        run: |
+          ffprobe -v error -show_entries format=duration,size \
+            -show_entries stream=codec_name,width,height,r_frame_rate \
+            "out/${{ inputs.composition }}.mp4" || true
+          ls -la out
+
+      - name: Unggah MP4 final
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ inputs.composition }}-final
+          path: out/${{ inputs.composition }}.mp4
+          if-no-files-found: error
+          retention-days: 14

@@ -1,0 +1,72 @@
+{
+ "totalSec": 20.6,
+ "beats": [
+  {
+   "id": "b1",
+   "start": 0.0,
+   "dur": 2.4
+  },
+  {
+   "id": "b2",
+   "start": 2.4,
+   "dur": 1.9
+  },
+  {
+   "id": "b3",
+   "start": 4.3,
+   "dur": 1.9
+  },
+  {
+   "id": "b4",
+   "start": 6.2,
+   "dur": 1.9
+  },
+  {
+   "id": "b5",
+   "start": 8.1,
+   "dur": 1.7
+  },
+  {
+   "id": "b6",
+   "start": 9.8,
+   "dur": 4.6
+  },
+  {
+   "id": "b7",
+   "start": 14.4,
+   "dur": 1.5
+  },
+  {
+   "id": "b8",
+   "start": 15.9,
+   "dur": 3.4
+  },
+  {
+   "id": "b9",
+   "start": 19.3,
+   "dur": 1.3
+  }
+ ],
+ "lines": [
+  {
+   "id": "mira1",
+   "who": "MIRA",
+   "text": "Jangan melihat bayangan mereka terlalu lama.",
+   "start": 10.8,
+   "dur": 3.051,
+   "model": "gemini-2.5-flash-preview-tts",
+   "voice": "Kore",
+   "source": "canon: Ep1 script HALAMAN 7 Panel 1"
+  }
+ ],
+ "events": {
+  "wrongFootfallAt": 3.95,
+  "visibleStep2At": 3.55,
+  "silenceDrop": [
+   10.1,
+   10.75
+  ],
+  "revealAt": 15.9,
+  "payoffHoldSec": 3.4
+ }
+}
